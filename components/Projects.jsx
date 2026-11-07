@@ -2,7 +2,6 @@
 
 import {
   ArrowUpRight,
-  Bug,
   HandMetal,
   ShoppingBag,
   UserSearch,
@@ -17,7 +16,6 @@ const icons = {
   recruit: UserSearch,
   aures: ShoppingBag,
   rag: Workflow,
-  sqli: Bug,
 };
 
 export default function Projects() {
