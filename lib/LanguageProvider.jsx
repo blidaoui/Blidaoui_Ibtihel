@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { translations } from "@/lib/translations";
 
 const LanguageContext = createContext(null);
@@ -24,44 +17,34 @@ function detectLanguage() {
 }
 
 export function LanguageProvider({ children }) {
-  // Always start in English so the server HTML and the first client render match.
-  const [lang, setLangState] = useState("en");
-  const [ready, setReady] = useState(false);
+  const [lang, setLang] = useState("en");
 
+  // On mount: restore saved / browser language.
   useEffect(() => {
-    setLangState(detectLanguage());
-    setReady(true);
+    setLang(detectLanguage());
   }, []);
 
-  // Keep <html lang> and <html dir> in sync (Arabic is right-to-left).
+  // Keep <html lang>, <html dir> and <title> in sync.
   useEffect(() => {
-    if (!ready) return;
     const root = document.documentElement;
     root.lang = lang;
     root.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = translations[lang].meta.title;
-  }, [lang, ready]);
+  }, [lang]);
 
-  const setLang = useCallback((next) => {
+  function changeLang(next) {
     if (!translations[next]) return;
-    setLangState(next);
-    try {
-      localStorage.setItem("lang", next);
-    } catch {}
-  }, []);
-
-  const value = useMemo(
-    () => ({
-      lang,
-      setLang,
-      t: translations[lang],
-      dir: lang === "ar" ? "rtl" : "ltr",
-    }),
-    [lang, setLang]
-  );
+    setLang(next);
+    try { localStorage.setItem("lang", next); } catch {}
+  }
 
   return (
-    <LanguageContext.Provider value={value}>
+    <LanguageContext.Provider value={{
+      lang,
+      setLang: changeLang,
+      t: translations[lang],
+      dir: lang === "ar" ? "rtl" : "ltr",
+    }}>
       {children}
     </LanguageContext.Provider>
   );

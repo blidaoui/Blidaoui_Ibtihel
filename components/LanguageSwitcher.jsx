@@ -11,7 +11,7 @@ export default function LanguageSwitcher() {
       role="group"
       aria-label={t.nav.language}
       dir="ltr"
-      className="inline-flex rounded-lg border border-line bg-surface p-0.5"
+      className="relative z-10 inline-flex rounded-lg border border-line bg-surface p-0.5"
     >
       {LANGS.map((l) => {
         const active = l.code === lang;
@@ -23,7 +23,7 @@ export default function LanguageSwitcher() {
             aria-pressed={active}
             aria-label={l.name}
             lang={l.code}
-            className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+            className={`relative z-10 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
               active
                 ? "bg-accent text-on-accent"
                 : "text-soft hover:text-fg"

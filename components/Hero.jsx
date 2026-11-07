@@ -3,17 +3,17 @@
 import { Fragment } from "react";
 import { ArrowRight, Download } from "lucide-react";
 import { useLang } from "@/lib/LanguageProvider";
-import { heroLayers, CV_FILE } from "@/lib/content";
+import { heroLayers, CV_FILES } from "@/lib/content";
 
 export default function Hero() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   return (
     <section
       id="home"
       className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28"
     >
-      <div aria-hidden="true" className="absolute inset-0 dot-grid" />
+      <div aria-hidden="true" className="absolute inset-0 dot-grid pointer-events-none" />
 
       <div className="relative mx-auto max-w-6xl px-6 grid lg:grid-cols-[1.1fr_0.9fr] gap-14 lg:gap-10 items-center">
         <div>
@@ -46,7 +46,7 @@ export default function Hero() {
               />
             </a>
             <a
-              href={CV_FILE}
+              href={CV_FILES[lang]}
               download
               className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface/70 font-semibold px-6 h-12 hover:border-accent transition-colors"
             >

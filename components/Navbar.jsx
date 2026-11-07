@@ -8,6 +8,15 @@ import ThemeToggle from "@/components/ThemeToggle";
 
 const sections = ["about", "skills", "experience", "projects", "resume"];
 
+const handleNavClick = (event, id) => {
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  event.preventDefault();
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+  history.pushState(null, "", `#${id}`);
+};
+
 export default function Navbar() {
   const { t } = useLang();
   const [open, setOpen] = useState(false);
@@ -61,6 +70,7 @@ export default function Navbar() {
               key={id}
               href={`#${id}`}
               aria-current={active === id ? "true" : undefined}
+              onClick={(event) => handleNavClick(event, id)}
               className={`text-sm font-medium transition-colors border-b-2 py-1 ${
                 active === id
                   ? "text-fg border-accent"
@@ -72,7 +82,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="relative z-10 flex items-center gap-2">
           <LanguageSwitcher />
           <ThemeToggle />
           <a
@@ -100,7 +110,10 @@ export default function Navbar() {
               <a
                 key={id}
                 href={`#${id}`}
-                onClick={() => setOpen(false)}
+                onClick={(event) => {
+                  handleNavClick(event, id);
+                  setOpen(false);
+                }}
                 className="py-2.5 text-base font-medium text-soft hover:text-fg"
               >
                 {t.nav[id]}

@@ -1,5 +1,4 @@
 "use client";
-
 import { MapPin, GraduationCap, Languages } from "lucide-react";
 import { useLang } from "@/lib/LanguageProvider";
 import SectionHeading from "@/components/SectionHeading";

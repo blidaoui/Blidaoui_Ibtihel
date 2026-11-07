@@ -36,6 +36,26 @@ const initScript = `
     d.dir = lang === 'ar' ? 'rtl' : 'ltr';
   } catch (e) {}
 })();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(function (registrations) {
+    var sameOriginRootRegistrations = registrations.filter(function (registration) {
+      var scope = new URL(registration.scope);
+      return scope.origin === window.location.origin && scope.pathname === '/';
+    });
+    return Promise.all(sameOriginRootRegistrations.map(function (registration) {
+      return registration.unregister();
+    }));
+  }).catch(function (error) {
+    console.error('Unable to remove the outdated service worker:', error);
+  });
+}
+
+if ('caches' in window) {
+  caches.delete('ibtihel-portfolio-v1').catch(function (error) {
+    console.error('Unable to clear the outdated offline cache:', error);
+  });
+}
 `;
 
 export default function RootLayout({ children }) {
