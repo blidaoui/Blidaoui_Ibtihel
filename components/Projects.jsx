@@ -3,6 +3,9 @@
 import {
   ArrowUpRight,
   HandMetal,
+  HeartPulse,
+  Package,
+  Video,
   ShoppingBag,
   UserSearch,
   Workflow,
@@ -13,6 +16,9 @@ import SectionHeading from "@/components/SectionHeading";
 
 const icons = {
   haor: HandMetal,
+  medicare: HeartPulse,
+  smartstock: Package,
+  video: Video,
   recruit: UserSearch,
   aures: ShoppingBag,
   rag: Workflow,
